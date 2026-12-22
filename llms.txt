@@ -1,0 +1,35 @@
+# Uniquebase Software House
+
+> Software house de São José dos Pinhais (PR), fundada em 2001, que desenvolve sistemas de gestão e emissão fiscal para pequenas e médias empresas: Light, Commerce e Service.
+
+## Sistemas
+
+- [Light](https://www.uniquebase.com.br/solucoes#light): para microempresas. Controle de usuários, cadastro de clientes e produtos, vendas, orçamentos, NF-e e NFC-e, PDV NFC-e, Sintegra e relatórios gerenciais e administrativos.
+- [Commerce](https://www.uniquebase.com.br/solucoes#commerce): gestão integrada para empresas comerciais. Contas a pagar e a receber, caixa e banco, fluxo de caixa, cheques, boletos, empréstimos, plano de contas, DRE, orçamentos e pedidos, consignado, comissões, agenda automática de cobrança, agenda de compromissos, NF-e, NFC-e, NFS-e, PDV NFC-e, Sped Fiscal, Sintegra e relatórios.
+- [Service](https://www.uniquebase.com.br/solucoes#service): para prestadoras de serviço. Todos os módulos do Commerce, mais ordem de serviço e módulo de proatividade.
+- Recursos dos sistemas: aplicação multiempresa e integrada com banco de dados cliente e servidor, controle de acesso pelo administrador, guarda de XML, importação de notas fiscais, emissão e leitura de código de barras e geradores de relatórios e consultas.
+
+## Serviços
+
+- [Implantação](https://www.uniquebase.com.br/servicos#implantacao): sistema configurado com a parametrização fiscal.
+- [Treinamento](https://www.uniquebase.com.br/servicos#treinamento): a equipe do cliente aprende a usar o sistema.
+- [Customização](https://www.uniquebase.com.br/servicos#customizacao): adaptações desenvolvidas pela equipe da Uniquebase.
+- [Rede e servidor](https://www.uniquebase.com.br/servicos#rede): instalação e manutenção de redes empresariais.
+
+## Localização e contato
+
+- Endereço: Rua Luiz Moro Conke, 65, São Cristóvão, São José dos Pinhais (PR), CEP 83040-240
+- WhatsApp: (44) 9 9762-0020 e (41) 9 9855-6991
+- E-mail: contato@uniquebase.com.br
+- Instagram: https://www.instagram.com/uniquebasesistemas/
+- Facebook: https://www.facebook.com/uniquebasesistemas
+
+## Páginas principais
+
+- [Início](https://www.uniquebase.com.br/): visão geral, fluxo da venda ao Sped e perguntas frequentes
+- [Soluções](https://www.uniquebase.com.br/solucoes): Light, Commerce e Service com comparativo
+- [Serviços](https://www.uniquebase.com.br/servicos)
+- [Sped](https://www.uniquebase.com.br/sped)
+- [Empresa](https://www.uniquebase.com.br/empresa): história desde 2001
+- [Clientes](https://www.uniquebase.com.br/clientes): clientes e cases de sucesso
+- [Contato](https://www.uniquebase.com.br/contato): demonstração e canais de atendimento
