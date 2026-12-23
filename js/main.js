@@ -22,8 +22,20 @@
 
   // Cabeçalho mais opaco ao rolar
   const top = $('.top');
-  const onScroll = () => top && top.classList.toggle('scrolled', scrollY > 20);
+  // Some ao rolar para baixo e volta ao rolar um pouco para cima; fica visível no topo e com o menu aberto
+  let lastY = scrollY, upRun = 0;
+  const onScroll = () => {
+    if (!top) return;
+    const y = scrollY, dy = y - lastY; lastY = y;
+    top.classList.toggle('scrolled', y > 20);
+    const menuOpen = menu && menu.classList.contains('open');
+    const focusIn = top.contains(document.activeElement) && document.activeElement !== document.body;
+    if (y < 80 || menuOpen || focusIn) { top.classList.remove('hide'); upRun = 0; return; }
+    if (dy > 0) { upRun = 0; if (y > 140) top.classList.add('hide'); }
+    else if (dy < 0) { upRun -= dy; if (upRun > 12) top.classList.remove('hide'); }
+  };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  top && top.addEventListener('focusin', () => top.classList.remove('hide'));
 
   // Entrada suave ao rolar
   const io = 'IntersectionObserver' in window && !calm ? new IntersectionObserver(es => {

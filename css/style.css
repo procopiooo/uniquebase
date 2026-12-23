@@ -715,3 +715,16 @@ html:not(.js) .rv,html:not(.js) .flow .fs>div,html:not(.js) .cstep,html:not(.js)
   .kicker{margin-bottom:12px;font-size:.9rem}
   .hero .lead{font-size:1rem;margin:.7em 0 1.2em}
 }
+
+/* Cabeçalho que some ao rolar para baixo e volta ao rolar para cima */
+.top{transition:transform .32s cubic-bezier(.2,.7,.2,1),background .3s ease,box-shadow .3s ease;will-change:transform}
+.top.hide{transform:translateY(-100%)}
+.top.hide .menu{display:none}
+@media(prefers-reduced-motion:reduce){.top{transition:transform .18s ease}}
+/* Celular: cabeçalho um pouco mais baixo, logo e menu proporcionais */
+@media(max-width:600px){
+  :root{--head:60px}
+  .brand img{height:36px;width:auto}
+  .burger{width:42px;height:42px}
+  .burger span{width:18px}
+}
