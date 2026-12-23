@@ -703,3 +703,15 @@ html:not(.js) .rv,html:not(.js) .flow .fs>div,html:not(.js) .cstep,html:not(.js)
 
 /* Ponto de luz some suave quando a linha chega no último marco */
 .jdot{transition:opacity .3s ease}
+
+/* Topo da home no celular: cena mais baixa e maior, título menor, texto e botões mais perto da primeira tela */
+@media(max-width:900px){
+  .hero{padding-top:calc(var(--head) + 292px)}
+  .scene{height:300px}
+  .hero::after{background:linear-gradient(180deg,rgba(0,20,61,0) 0,rgba(0,20,61,0) 300px,var(--deep) 360px)}
+}
+@media(max-width:600px){
+  .hero h1{font-size:clamp(1.9rem,8.6vw,2.4rem);line-height:1.04}
+  .kicker{margin-bottom:12px;font-size:.9rem}
+  .hero .lead{font-size:1rem;margin:.7em 0 1.2em}
+}

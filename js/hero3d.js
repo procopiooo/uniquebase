@@ -84,8 +84,13 @@
     // no celular, na faixa de cima. Escala calculada para a composição inteira caber sem cortes.
     const heroText = root.closest('.hero')?.querySelector('.hero-text');
     const HALF_W = R + .8, HALF_H = 2.25, MID_Y = .55; // meia largura/altura da composição e seu centro local
+    // No celular as notas giram mais perto e mais altas: as camadas ficam maiores e nada sai da tela
+    const RM = 2.75, HALF_WM = RM + .62, HALF_HM = 2.45, MID_YM = .9;
     const fit = () => {
       const w = root.clientWidth, h = root.clientHeight;
+      const small = w <= 900;
+      docs.forEach((m, i) => { const u = m.userData; u.r = small ? RM - (i % 2) * .25 : R - (i % 2) * .35; u.h = small ? 1.75 + (i % 3) * .3 : 1.05 + (i % 3) * .42; });
+      const hw = small ? HALF_WM : HALF_W, hh = small ? HALF_HM : HALF_H, my = small ? MID_YM : MID_Y;
       renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
       const halfH = Math.tan(FOV * Math.PI / 360) * DIST, upp = (2 * halfH) / h; // unidades 3D por pixel
       const wide = w > 900;
@@ -96,9 +101,9 @@
         cx = (left + right) / 2; aw = right - left;
         cy = tb.top - rb.top + tb.height / 2; ah = Math.min(h - 96, 2 * Math.min(cy - 80, h - cy) + 40);
       }
-      const s = Math.min(1.1, (aw / 2) * upp * .92 / HALF_W, (ah / 2) * upp * .92 / HALF_H);
+      const s = Math.min(1.1, (aw / 2) * upp * .92 / hw, (ah / 2) * upp * .92 / hh);
       world.scale.setScalar(s);
-      world.position.set((cx - w / 2) * upp, LOOK_Y + (h / 2 - cy) * upp - MID_Y * s, 0);
+      world.position.set((cx - w / 2) * upp, LOOK_Y + (h / 2 - cy) * upp - my * s, 0);
     };
     new ResizeObserver(() => { fit(); if (calm) frame(); }).observe(root); fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); if (calm) frame(); });
@@ -109,7 +114,7 @@
     const clock = new T.Clock();
     const inv = new T.Quaternion();
     function frame() {
-      const t = calm ? 2 : clock.getElapsedTime();
+      const t = calm ? 2 + clock.getElapsedTime() * .4 : clock.getElapsedTime();
       cur.x += (aim.x - cur.x) * .05; cur.y += (aim.y - cur.y) * .05;
       world.rotation.y = t * .1 + cur.x * .35;
       world.rotation.x = cur.y * .08;
@@ -123,7 +128,6 @@
       });
       renderer.render(scene, cam);
     }
-    if (calm) { frame(); return; }
     let visible = true, raf = 0;
     const loop = () => { frame(); raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; };
     const resume = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop); };
