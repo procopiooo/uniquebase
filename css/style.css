@@ -728,3 +728,6 @@ html:not(.js) .rv,html:not(.js) .flow .fs>div,html:not(.js) .cstep,html:not(.js)
   .burger{width:42px;height:42px}
   .burger span{width:18px}
 }
+
+/* Topo da home ocupa a tela inteira no computador */
+@media(min-width:901px){.hero{min-height:100vh;min-height:100svh}}
