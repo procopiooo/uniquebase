@@ -131,10 +131,12 @@
       const target = innerHeight * (innerWidth <= 760 ? .72 : .6) - box.top;
       let l = 0;
       for (let k = 0; k <= len; k += 8) { if (fill.getPointAtLength(k).y <= target) l = k; else break; }
+      // o laço anda de 8 em 8 e podia parar antes do fim; aqui o último trecho fecha certinho
+      if (fill.getPointAtLength(len).y <= target) l = len;
       fill.style.strokeDashoffset = len - l;
       const q = fill.getPointAtLength(l); dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y);
-      dot.style.opacity = l > 2 ? 1 : 0;
-      steps.forEach((st, i) => st.classList.toggle('on', l >= marks[i] - 4));
+      dot.style.opacity = l > 2 && l < len - 2 ? 1 : 0;
+      steps.forEach((st, i) => st.classList.toggle('on', l >= Math.min(marks[i], len) - 10));
     };
     let busy = false;
     const ask = () => { if (!busy) { busy = true; requestAnimationFrame(() => { busy = false; paint(); }); } };
