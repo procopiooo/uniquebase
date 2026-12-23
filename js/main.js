@@ -128,10 +128,9 @@
     const paint = () => {
       if (!len) return;
       const box = journey.getBoundingClientRect();
-      const target = innerHeight * .6 - box.top;
+      const target = innerHeight * (innerWidth <= 760 ? .72 : .6) - box.top;
       let l = 0;
       for (let k = 0; k <= len; k += 8) { if (fill.getPointAtLength(k).y <= target) l = k; else break; }
-      if (calm) l = len;
       fill.style.strokeDashoffset = len - l;
       const q = fill.getPointAtLength(l); dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y);
       dot.style.opacity = l > 2 ? 1 : 0;

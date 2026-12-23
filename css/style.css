@@ -540,7 +540,7 @@ h3{font-family:var(--display);font-stretch:108%;font-weight:700;letter-spacing:-
   .jm .jnode{grid-column:1}
   .jm .jcard,.jm.right .jcard{grid-column:2;justify-self:start;text-align:left;transform:translateY(20px)}
 }
-@media(prefers-reduced-motion:reduce){.jm .jcard{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.jm .jcard,.jm.right .jcard{transform:none!important;transition:opacity .35s ease}}
 
 /* Enquadramento do topo: texto à esquerda, cena inteira à direita, tudo na primeira tela */
 .hero{min-height:min(100svh,860px);padding:calc(var(--head) + 40px) 0 48px}
@@ -691,3 +691,12 @@ html:not(.js) .rv,html:not(.js) .flow .fs>div,html:not(.js) .cstep,html:not(.js)
 
 /* Soluções: tela do produto sem o quadro de fundo */
 .detail .visual{background:none!important;border-radius:0;padding:12px 0}
+
+/* Caminho da empresa no celular: cada marco surge suave quando a linha chega nele */
+@media(max-width:760px){
+  .jm .jcard,.jm.right .jcard{transform:translateY(24px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+  .jm.on .jcard{transform:none}
+  .jm .jnode{transform:scale(.85)}
+  .jm.on .jnode{transform:scale(1.1)}
+  .jdot{stroke-width:3}
+}
