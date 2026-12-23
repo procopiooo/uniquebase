@@ -437,7 +437,7 @@ h3{font-family:var(--display);font-stretch:108%;font-weight:700;letter-spacing:-
   .flow .fill{left:31px;top:10%;width:2px;height:80%;transform-origin:top;transform:scaleY(var(--p))}
   .flow .dot{display:block;left:26px;top:calc(10% + var(--p) * (80% - 12px));transition:top .12s linear}
 }
-@media(prefers-reduced-motion:reduce){.flow{--p:1}.flow .fs,.flow .fs>div{opacity:1;transform:none;transition:none}.flow .dot{transition:none}}
+@media(prefers-reduced-motion:reduce){.flow .fs>div{transform:none;transition:opacity .35s ease}.flow .dot{transition:none}}
 
 /* Depoimentos que surgem com a rolagem */
 .cases-sec{padding:0}
@@ -457,7 +457,7 @@ h3{font-family:var(--display);font-stretch:108%;font-weight:700;letter-spacing:-
 .cases-more{display:flex;justify-content:center;margin-top:36px}
 .cstep{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .cstep.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.cstep{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.cstep,.ll.cstep{transform:none!important;transition:opacity .35s ease}}
 
 /* Linha de logos guiada pela rolagem */
 .cases-sec{height:auto}

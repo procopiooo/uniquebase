@@ -51,10 +51,9 @@
     const paint = p => {
       p = Math.max(0, Math.min(1, p));
       flow.style.setProperty('--p', p.toFixed(4));
-      steps.forEach((s, i) => s.classList.toggle('on', p >= i / (steps.length - 1) - .02));
+      steps.forEach((s, i) => s.classList.toggle('on', p >= i / (steps.length - 1) * .92 - .02));
     };
-    if (calm) paint(1);
-    else {
+    {
       let ticking = false;
       const update = () => {
         ticking = false;
@@ -81,10 +80,9 @@
     const paint = p => {
       p = Math.max(0, Math.min(1, p));
       line?.style.setProperty('--p', p.toFixed(4));
-      items.forEach((el, i) => el.classList.toggle('on', p >= i / (items.length - 1) - .02));
+      items.forEach((el, i) => el.classList.toggle('on', p >= i / (items.length - 1) * .92 - .02));
     };
-    if (calm) paint(1);
-    else {
+    {
       let busy = false;
       const update = () => {
         busy = false;
